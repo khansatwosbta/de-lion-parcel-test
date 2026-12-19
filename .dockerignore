@@ -1,0 +1,10 @@
+.venv/
+.git/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+volumes/
+apps/agents/.env
+apps/backend/.env
+apps/engine/.env

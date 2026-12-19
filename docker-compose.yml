@@ -1,0 +1,51 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: lparcel-postgres
+    environment:
+      POSTGRES_USER: lparcel
+      POSTGRES_PASSWORD: lparcel
+      POSTGRES_DB: retail_db
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./apps/engine/sql/source_init.sql:/docker-entrypoint-initdb.d/01_init.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U lparcel -d retail_db"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  airflow:
+    build: .
+    image: lion-parcel-de:latest
+    container_name: lparcel-airflow
+    command: ["airflow"]
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      ENGINE_SOURCE_DB_URL: postgresql://lparcel:lparcel@postgres:5432/retail_db
+      AIRFLOW_ADMIN_USER: admin
+      AIRFLOW_ADMIN_PASSWORD: admin
+    ports:
+      - "8080:8080"
+    volumes:
+      - ./volumes:/app/volumes
+
+  backend:
+    build: .
+    image: lion-parcel-de:latest
+    container_name: lparcel-backend
+    command: ["backend"]
+    env_file:
+      - apps/backend/.env
+      - apps/agents/.env
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./volumes:/app/volumes
+
+volumes:
+  postgres_data:

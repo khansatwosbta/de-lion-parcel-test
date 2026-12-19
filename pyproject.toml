@@ -1,0 +1,38 @@
+[project]
+name = "test-lparcel"
+version = "0.1.0"
+description = "Lion Parcel Data Engineer Assessment: Hourly DuckDB ELT with Soft-Delete Sync & Blur Detection Vision API"
+requires-python = ">=3.11"
+dependencies = [
+    "agno>=1.5.0",
+    "duckdb>=1.2.0",
+    "faker>=33.0.0",
+    "fastapi>=0.115.0",
+    "httpx>=0.28.0",
+    "litellm>=1.60.0",
+    "loguru>=0.7.3",
+    "numpy>=1.26.0",
+    "opencv-python-headless>=4.10.0",
+    "psycopg[binary]>=3.2.0",
+    "pydantic>=2.10.0",
+    "pydantic-settings>=2.7.0",
+    "python-dotenv>=1.0.1",
+    "uvicorn[standard]>=0.34.0",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.3.0",
+    "ruff>=0.8.0",
+]
+
+[tool.pytest.ini_options]
+pythonpath = ["apps"]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+ignore = ["BLE001"]
